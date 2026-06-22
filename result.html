@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YHGFNLW3HV"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-YHGFNLW3HV');
+    </script>
+    <title>النتيجة التفصيلية | منصة التميز</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body style="min-height: 100vh; display: flex; flex-direction: column;">
+    <div id="particles" class="bg-particles"></div>
+
+    <header class="glass-panel"
+        style="border-radius: 0; border-top: none; border-left: none; border-right: none; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center;">
+        <div class="logo" style="font-size: 1.2rem;">
+            <i class="fa-solid fa-graduation-cap" style="color: var(--secondary);"></i>
+            <span style="color: var(--secondary); margin-right: 5px;">جروب المشتركين</span>
+        </div>
+
+        <ul class="nav-links" style="display: flex; gap: 30px; list-style: none;">
+            <li><a href="index.html" style="color: white; font-weight: 700;">الرئيسية</a></li>
+            <li><a href="categories.html" style="color: var(--text-muted); font-weight: 700;">الأقسام</a></li>
+        </ul>
+
+        <button class="mobile-menu-btn" style="display: none;"><i class="fa-solid fa-bars"></i></button>
+    </header>
+
+    <main class="container fade-in" style="flex-grow: 1; padding-top: 40px; padding-bottom: 60px; max-width: 800px;">
+        <div class="result-container" style="max-width: 100%; margin: 0 auto;">
+
+            <!-- Summary Card -->
+            <div class="result-card glass-panel" style="margin-bottom: 30px;">
+                <h1 class="result-message" id="result-msg">اكتمل الاختبار!</h1>
+                <p class="result-desc" style="margin-bottom: 20px;">قم بمراجعة تقرير الأداء الخاص بك وإجاباتك التفصيلية
+                    في الأسفل.</p>
+
+                <div class="score-circle">
+                    <div class="score-inner">
+                        <div class="score-text" id="score-percentage">0%</div>
+                        <div class="score-label" id="score-label">--</div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-value correct" id="correct-count">0</div>
+                        <div class="stat-label">إجابة صحيحة</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value wrong" id="wrong-count">0</div>
+                        <div class="stat-label">إجابة خاطئة</div>
+                    </div>
+                </div>
+
+                <div class="result-actions" style="margin-top: 20px;">
+                    <a href="quiz.html" id="retry-quiz-btn" class="btn btn-outline">
+                        <i class="fa-solid fa-rotate-right"></i> إعادة الاختبار
+                    </a>
+                    <a href="categories.html" class="btn btn-primary">
+                        اختبارات أخرى <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Detailed Answers Review -->
+            <div class="glass-panel review-panel" style="text-align: right;">
+                <h3
+                    style="margin-bottom: 20px; color: var(--secondary); font-size: 1.4rem; display: flex; align-items: center; gap: 10px;">
+                    <i class="fa-solid fa-list-check"></i> المراجعة التفصيلية للإجابات
+                </h3>
+
+                <div id="answers-review-container" style="display: flex; flex-direction: column; gap: 15px;">
+                    <!-- Content will be injected by JavaScript -->
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Dynamically set retry button URL to point to the same quiz
+            const savedTestId = sessionStorage.getItem('currentTestId');
+            const savedCatTitle = sessionStorage.getItem('currentCatTitle');
+            const savedSpecId = sessionStorage.getItem('currentSpecId');
+            if (savedTestId && savedCatTitle) {
+                const retryBtn = document.getElementById('retry-quiz-btn');
+                if (retryBtn) {
+                    let retryUrl = `quiz.html?title=${encodeURIComponent(savedCatTitle)}&test=${encodeURIComponent(savedTestId)}`;
+                    if (savedSpecId) {
+                        retryUrl += `&spec=${encodeURIComponent(savedSpecId)}`;
+                    }
+                    retryBtn.href = retryUrl;
+                }
+            }
+
+            const score = parseInt(sessionStorage.getItem('quizScore')) || 0;
+            const totalScore = parseInt(sessionStorage.getItem('totalScore')) || 50;
+            const historyData = sessionStorage.getItem('quizHistory');
+            const history = historyData ? JSON.parse(historyData) : [];
+
+            const percentage = totalScore > 0 ? Math.round((score / totalScore) * 100) : 0;
+
+            document.getElementById('score-percentage').textContent = percentage + '%';
+
+            const correctCount = history.filter(item => item.isCorrect).length;
+            const wrongCount = history.length - correctCount;
+
+            document.getElementById('correct-count').textContent = correctCount;
+            document.getElementById('wrong-count').textContent = wrongCount;
+
+            const msgEl = document.getElementById('result-msg');
+            const labelEl = document.getElementById('score-label');
+            const scoreTextEl = document.querySelector('.score-text');
+
+            if (percentage >= 85) {
+                msgEl.textContent = 'عمل رائع! لقد اجتزت الاختبار بتفوق';
+                labelEl.textContent = 'ممتاز';
+                scoreTextEl.style.color = 'var(--success)';
+            } else if (percentage >= 50) {
+                msgEl.textContent = 'جيد جداً! لقد اجتزت الاختبار';
+                labelEl.textContent = 'جيد';
+                scoreTextEl.style.color = 'var(--secondary)';
+            } else {
+                msgEl.textContent = 'للأسف لم تجتز الاختبار، حاول مرة أخرى';
+                labelEl.textContent = 'ضعيف';
+                scoreTextEl.style.color = 'var(--danger)';
+            }
+
+            const reviewContainer = document.getElementById('answers-review-container');
+            if (history.length === 0) {
+                reviewContainer.innerHTML = '<p style="text-align: center; color: var(--text-muted); padding: 20px;">لا توجد بيانات متاحة للمراجعة (قم بإجراء اختبار أولاً).</p>';
+                return;
+            }
+
+            let reviewHtml = '';
+            history.forEach((item, index) => {
+                const bgClass = item.isCorrect ? 'rgba(16, 185, 129, 0.1)' : 'rgba(239, 68, 68, 0.1)';
+                const borderClass = item.isCorrect ? 'var(--success)' : 'var(--danger)';
+                const iconClass = item.isCorrect ? '<i class="fa-solid fa-check"></i>' : '<i class="fa-solid fa-xmark"></i>';
+                const isEnglish = /[a-zA-Z]/.test(item.question);
+
+                reviewHtml += `
+                    <div class="review-item" style="background: ${bgClass}; border-color: ${borderClass}; direction: ${isEnglish ? 'ltr' : 'rtl'}; text-align: ${isEnglish ? 'left' : 'right'};">
+                        <h4 style="margin-bottom: 15px; font-size: 1.15rem; line-height: 1.5;">
+                            <span style="color: var(--secondary); ${isEnglish ? 'margin-right: 5px;' : 'margin-left: 5px;'}">س${index + 1}:</span> ${item.question}
+                        </h4>
+                        
+                        <div style="margin-bottom: ${!item.isCorrect ? '10px' : '0'}; font-size: 1rem; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px;">
+                            <span style="color: var(--text-muted); font-size: 0.9rem;">إجابتك:</span> <br>
+                            <span style="color: ${item.isCorrect ? 'var(--success)' : 'var(--danger)'}; font-weight: bold; display: flex; align-items: center; gap: 5px;">
+                                ${item.selected} ${iconClass}
+                            </span>
+                        </div>
+                        
+                        ${!item.isCorrect ? `
+                        <div style="font-size: 1rem; background: rgba(16, 185, 129, 0.15); padding: 10px; border-radius: 8px;">
+                            <span style="color: var(--success); font-size: 0.9rem;">الإجابة الصحيحة:</span> <br>
+                            <span style="color: var(--success); font-weight: bold; display: flex; align-items: center; gap: 5px;">
+                                ${item.correct} <i class="fa-solid fa-check"></i>
+                            </span>
+                        </div>
+                        ` : ''}
+                    </div>
+                `;
+            });
+            reviewContainer.innerHTML = reviewHtml;
+        });
+    </script>
+</body>
+
+</html>

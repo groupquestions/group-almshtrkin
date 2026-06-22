@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YHGFNLW3HV"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-YHGFNLW3HV');
+    </script>
+    <title>منصة اختبارات الجهاز المركزي - الرئيسية</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body style="min-height: 100vh; display: flex; flex-direction: column;">
+    <div id="particles" class="bg-particles"></div>
+
+    <header class="glass-panel"
+        style="border-radius: 0; border-top: none; border-left: none; border-right: none; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center;">
+        <div class="logo" style="font-size: 1.2rem;">
+            <i class="fa-solid fa-graduation-cap" style="color: var(--secondary);"></i>
+            <span style="color: var(--secondary); margin-right: 5px;">جروب المشتركين</span>
+        </div>
+
+        <ul class="nav-links" style="display: flex; gap: 30px; list-style: none;">
+            <li><a href="index.html" class="active" style="color: white; font-weight: 700;">الرئيسية</a></li>
+            <li><a href="categories.html" style="color: var(--text-muted); font-weight: 700;">الأقسام</a></li>
+        </ul>
+
+        <!-- Empty div to balance flex if needed, or mobile menu button -->
+        <button class="mobile-menu-btn" style="display: none;"><i class="fa-solid fa-bars"></i></button>
+    </header>
+
+    <main class="container"
+        style="display: flex; flex-direction: column; align-items: center; justify-content: center; flex-grow: 1; padding-top: 50px; padding-bottom: 50px;">
+
+        <!-- Hero Section -->
+        <section class="hero-content glass-panel fade-in"
+            style="width: 100%; max-width: 650px; padding: 50px; text-align: center; margin-bottom: 60px;">
+            <img src="assets/logo.jpg" alt="جروب أسئلة الجهاز المركزي"
+                style="max-width: 250px; width: 100%; height: auto; margin: 0 auto 30px; display: block; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+
+            <p
+                style="font-size: 1.05rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 35px; font-weight: 600;">
+                أسئلة حقيقية – اختبارات تفاعلية – نتائج فورية لتأهيلك لاجتياز مسابقات المعلمين والوظائف الحكومية بكفاءة
+                عالية.</p>
+
+            <div class="hero-btns" style="display: flex; gap: 15px; justify-content: center;">
+                <a href="categories.html" class="btn btn-primary" style="padding: 10px 25px;">
+                    <i class="fa-solid fa-play" style="font-size: 0.9rem;"></i> ابدأ الاختبار
+                </a>
+                <a href="categories.html" class="btn btn-secondary" style="padding: 10px 25px;">
+                    <i class="fa-solid fa-list" style="font-size: 0.9rem;"></i> عرض الأقسام
+                </a>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="fade-in delay-1 features-section">
+            <div class="home-features-grid">
+
+                <div class="glass-panel home-feature-card">
+                    <i class="fa-solid fa-brain home-feature-icon"></i>
+                    <h3 class="home-feature-title">أسئلة محدثة</h3>
+                    <p class="home-feature-desc">بنك أسئلة متجدد يغطي كافة الأقسام المطلوبة للامتحانات.</p>
+                </div>
+
+                <div class="glass-panel home-feature-card">
+                    <i class="fa-solid fa-bolt home-feature-icon"></i>
+                    <h3 class="home-feature-title">تقييم فوري</h3>
+                    <p class="home-feature-desc">تعرف على نتيجتك ونقاط ضعفك فور الانتهاء من الاختبار.</p>
+                </div>
+
+                <div class="glass-panel home-feature-card">
+                    <i class="fa-solid fa-mobile-screen home-feature-icon"></i>
+                    <h3 class="home-feature-title">في أي وقت ومكان</h3>
+                    <p class="home-feature-desc">منصة متوافقة تماماً مع أجهزة الموبايل لسهولة المذاكرة.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YHGFNLW3HV"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-YHGFNLW3HV');
+    </script>
+    <title>نماذج الاختبارات | منصة التميز</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .quiz-model-card {
+            padding: 25px 20px;
+            text-align: center;
+            border-radius: 16px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .quiz-model-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 5px 20px rgba(37, 99, 235, 0.2);
+        }
+
+        .model-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 15px;
+            border: 2px solid rgba(37, 99, 235, 0.3);
+        }
+    </style>
+</head>
+
+<body style="min-height: 100vh; display: flex; flex-direction: column;">
+    <div id="particles" class="bg-particles"></div>
+
+    <header class="glass-panel"
+        style="border-radius: 0; border-top: none; border-left: none; border-right: none; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center;">
+        <div class="logo" style="font-size: 1.2rem;">
+            <i class="fa-solid fa-graduation-cap" style="color: var(--secondary);"></i>
+            <span style="color: var(--secondary); margin-right: 5px;">جروب المشتركين</span>
+        </div>
+
+        <ul class="nav-links" style="display: flex; gap: 30px; list-style: none;">
+            <li><a href="index.html" style="color: white; font-weight: 700;">الرئيسية</a></li>
+            <li><a href="categories.html" class="active" style="color: var(--secondary); font-weight: 700;">الأقسام</a>
+            </li>
+        </ul>
+
+        <button class="mobile-menu-btn" style="display: none;"><i class="fa-solid fa-bars"></i></button>
+    </header>
+
+    <main class="container fade-in" style="flex-grow: 1; padding-top: 40px; padding-bottom: 60px; max-width: 1100px;">
+        <div class="categories-header" style="text-align: center; margin-bottom: 40px;">
+            <a href="categories.html" id="back-link"
+                style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; display: inline-block; padding: 5px 15px; background: rgba(255,255,255,0.05); border-radius: 20px;">
+                <i class="fa-solid fa-arrow-right"></i> عودة للأقسام
+            </a>
+            <h1 id="page-title" style="color: var(--secondary); font-size: 2.2rem; margin-bottom: 10px;">نماذج
+                الاختبارات</h1>
+            <p style="color: var(--text-muted); font-size: 1rem;">يحتوي هذا القسم على 10 نماذج تفاعلية جاهزة للتدريب</p>
+        </div>
+
+        <div id="quizzes-grid" class="quizzes-grid">
+            <!-- Content will be injected by JavaScript -->
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Read Category title and spec from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const catTitle = urlParams.get('title');
+            const specId = urlParams.get('spec');
+
+            const specializations = [
+                "معلم حصة عربي",
+                "معلم حصة دراسات",
+                "معلم حصة رياضيات",
+                "معلم حصة علوم",
+                "معلم حصة انجليزي",
+                "مسابقة الأوقاف",
+                "معلم لغة عربية بالازهر",
+                "معلم قرآن كريم بالازهر"
+            ];
+
+            if (catTitle) {
+                if (catTitle === 'التخصص' && specId) {
+                    const specIndex = parseInt(specId) - 1;
+                    document.getElementById('page-title').textContent = 'تخصص ' + specializations[specIndex];
+                    const backLink = document.getElementById('back-link');
+                    if (backLink) {
+                        backLink.href = 'quizzes.html?title=التخصص';
+                        backLink.innerHTML = '<i class="fa-solid fa-arrow-right"></i> عودة للتخصصات';
+                    }
+                } else {
+                    document.getElementById('page-title').textContent = 'اختبارات ' + catTitle;
+                }
+            }
+
+            // Generate cards
+            const grid = document.getElementById('quizzes-grid');
+
+            let modelsData = [];
+            let compQuestions = 200;
+            let showComprehensive = true;
+
+            if (catTitle === 'الحاسب الآلي') {
+                const compCounts = [10, 10, 48, 43, 14, 16, 24, 44, 26, 20];
+                compQuestions = compCounts.reduce((a, b) => a + b, 0);
+                for (let i = 1; i <= 10; i++) {
+                    modelsData.push({ id: i, title: 'الاختبار ' + i, questions: compCounts[i - 1], time: 5 });
+                }
+            } else if (catTitle === 'المعلومات العامة') {
+                const genCounts = [20, 20, 23, 20, 20, 20, 10, 25, 20, 20, 55];
+                compQuestions = genCounts.reduce((a, b) => a + b, 0);
+                for (let i = 1; i <= 10; i++) {
+                    modelsData.push({ id: i, title: 'الاختبار ' + i, questions: genCounts[i - 1], time: 5 });
+                }
+                modelsData.push({ id: 11, title: 'المتحف المصري', questions: genCounts[10], time: 15 });
+            } else if (catTitle === 'التخصص') {
+                if (!specId) {
+                    // Level 1: Show specializations list
+                    showComprehensive = false;
+
+                    // Total questions per specialization = test1Count + 9 * testOthersCount
+                    // test1Count by specIndex: [29, 32, 39, 10, 70, 79, 29, 107]
+                    // testOthersCount: 20 for specIndex 0,4,6 (Arabic/English/Azhar-Arabic), 10 for the rest
+                    const specTotals = [
+                        29 + 9 * 20,  // 0: معلم حصة عربي        → 209
+                        32 + 9 * 10,  // 1: معلم حصة دراسات       → 122
+                        39 + 9 * 10,  // 2: معلم حصة رياضيات      → 129
+                        10 + 9 * 10 + 200, // 3: معلم حصة علوم         → 300
+                        70 + 9 * 20,  // 4: معلم حصة انجليزي      → 250
+                        79 + 9 * 10,  // 5: مسابقة الأوقاف        → 169
+                        29 + 9 * 20,  // 6: معلم لغة عربية بالازهر → 209
+                       107 + 9 * 10,  // 7: معلم قرآن كريم بالازهر → 197
+                    ];
+
+                    specializations.forEach((spec, index) => {
+                        modelsData.push({ 
+                            id: index + 1, 
+                            title: 'تخصص ' + spec, 
+                            questions: specTotals[index], 
+                            time: 15,
+                            isSpecMenu: true // Flag to distinguish submenus
+                        });
+                    });
+                } else {
+                    // Level 2: Show tests inside the chosen specialization
+                    const specIndex = parseInt(specId) - 1;
+
+                    // Force single-column layout for specIndex 6 (معلم لغة عربية بالازهر) and 7 (معلم قرآن كريم بالازهر)
+                    if (specIndex === 6 || specIndex === 7) {
+                        grid.style.gridTemplateColumns = 'repeat(1, minmax(0, 300px))';
+                        grid.style.justifyContent = 'center';
+                    }
+                    
+                    // Question count for Test 1
+                    let test1Count = 10;
+                    if (specIndex === 0 || specIndex === 6) {
+                        test1Count = 29;
+                    } else if (specIndex === 1) {
+                        test1Count = 32;
+                    } else if (specIndex === 2) {
+                        test1Count = 39;
+                    } else if (specIndex === 3) {
+                        test1Count = 10;
+                    } else if (specIndex === 4) {
+                        test1Count = 70;
+                    } else if (specIndex === 5) {
+                        test1Count = 79;
+                    } else if (specIndex === 7) {
+                        test1Count = 107;
+                    }
+
+                    // Question counts for Tests 2-10
+                    let testOthersCount = 10;
+                    if (specIndex === 0 || specIndex === 4 || specIndex === 6) {
+                        testOthersCount = 20; // Arabic and English tests have 20 questions each
+                    }
+
+                    // Add the 10 tests
+                    for (let i = 1; i <= 10; i++) {
+                        const count = (i === 1) ? test1Count : testOthersCount;
+                        modelsData.push({ id: i, title: 'الاختبار ' + i, questions: count, time: 15 });
+                    }
+
+                    if (specIndex === 3) {
+                        modelsData.push({ id: 11, title: 'الفيزياء', questions: 100, time: 30 });
+                        modelsData.push({ id: 12, title: 'الكيمياء', questions: 100, time: 30 });
+                    }
+
+                    // Compute total questions for comprehensive
+                    compQuestions = test1Count + (9 * testOthersCount);
+                    if (specIndex === 3) {
+                        compQuestions += 200; // 100 for Physics, 100 for Chemistry
+                    }
+                    showComprehensive = true;
+                }
+            } else if (catTitle === 'التربوي') {
+                compQuestions = 376; // 23 + 21 + 22 + 33 + 33 + 78 + 52 + 53 + 30 + 31
+                modelsData.push({ id: 1, title: 'الاختبار 1', questions: 23, time: 5 });
+                modelsData.push({ id: 2, title: 'الاختبار 2', questions: 21, time: 5 });
+                modelsData.push({ id: 3, title: 'الاختبار 3', questions: 22, time: 5 });
+                modelsData.push({ id: 4, title: 'الاختبار 4', questions: 33, time: 5 });
+                modelsData.push({ id: 5, title: 'الاختبار 5', questions: 33, time: 5 });
+                modelsData.push({ id: 6, title: 'الاختبار 6', questions: 78, time: 5 });
+                modelsData.push({ id: 7, title: 'الاختبار 7', questions: 52, time: 5 });
+                modelsData.push({ id: 8, title: 'الاختبار 8', questions: 53, time: 5 });
+                modelsData.push({ id: 9, title: 'الاختبار 9', questions: 30, time: 5 });
+                modelsData.push({ id: 10, title: 'الاختبار 10', questions: 31, time: 5 });
+            } else if (catTitle === 'الجدارات السلوكية') {
+                compQuestions = 170; // 16 + 10 + 10 + 12 + 12 + 10 + 26 + 28 + 19 + 27
+                const behavCounts = [16, 10, 10, 12, 12, 10, 26, 28, 19, 27];
+                for (let i = 1; i <= 10; i++) {
+                    modelsData.push({ id: i, title: 'الاختبار ' + i, questions: behavCounts[i - 1], time: 5 });
+                }
+            } else if (catTitle === 'اختبارات IQ') {
+                compQuestions = 77; // 9 + 23 + 6*5 + 5*3 = 77
+                const iqCounts = [9, 23, 6, 6, 6, 6, 6, 5, 5, 5];
+                for (let i = 1; i <= 10; i++) {
+                    modelsData.push({ id: i, title: 'الاختبار ' + i, questions: iqCounts[i - 1], time: 5 });
+                }
+            } else {
+                for (let i = 1; i <= 10; i++) {
+                    modelsData.push({ id: i, title: 'الاختبار ' + i, questions: 20, time: 5 });
+                }
+            }
+
+            modelsData.forEach((model, index) => {
+                let cardUrl = '';
+                if (catTitle === 'التخصص') {
+                    if (model.isSpecMenu) {
+                        cardUrl = `quizzes.html?title=التخصص&spec=${model.id}`;
+                    } else {
+                        cardUrl = `quiz.html?title=التخصص&spec=${specId}&test=${model.id}`;
+                    }
+                } else {
+                    cardUrl = `quiz.html?title=${encodeURIComponent(catTitle || 'اللغة العربية')}&test=${model.id}`;
+                }
+
+                grid.innerHTML += `
+                    <div class="glass-panel quiz-model-card fade-in" style="animation-delay: ${index * 0.05}s">
+                        <div class="model-icon">
+                            <i class="fa-solid fa-file-signature"></i>
+                        </div>
+                        <h3 style="color: white; font-size: 1.25rem; margin-bottom: 5px;">${model.title}</h3>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 15px;">اختبار مخصص لأسئلة ${model.title}</p>
+                        
+                        <div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 0.85rem; color: var(--secondary); font-weight: 700;">
+                            <div><i class="fa-solid fa-layer-group"></i> ${model.questions} سؤال</div>
+                            <div><i class="fa-solid fa-clock"></i> ${model.time} دقائق</div>
+                        </div>
+
+                        <a href="${cardUrl}" class="btn btn-primary" style="width: 100%; padding: 10px; font-size: 0.95rem;">
+                            ${model.isSpecMenu ? 'عرض الاختبارات' : 'ابدأ الاختبار'} <i class="fa-solid fa-play" style="margin-right: 5px; font-size: 0.8rem;"></i>
+                        </a>
+                    </div>
+                `;
+            });
+
+            // Add comprehensive test card last
+            if (showComprehensive) {
+                let compUrl = '';
+                let compTime = 30; // Default minimum: 30 minutes for all comprehensive tests
+                if (catTitle === 'التخصص') {
+                    compUrl = `quiz.html?title=التخصص&spec=${specId}&test=comprehensive`;
+                    if (specId === '4') {
+                        compTime = 60; // Science specialization: 60 minutes
+                    }
+                } else {
+                    compUrl = `quiz.html?title=${encodeURIComponent(catTitle || 'اللغة العربية')}&test=comprehensive`;
+                }
+
+                grid.innerHTML += `
+                    <div class="glass-panel quiz-model-card fade-in" style="animation-delay: 0.55s; border: 2px solid var(--secondary); background: rgba(30, 41, 59, 0.9);">
+                        <div class="model-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--secondary); border-color: rgba(245, 158, 11, 0.3);">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <h3 style="color: var(--secondary); font-size: 1.35rem; margin-bottom: 5px; font-weight: 800;">الاختبار الشامل</h3>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 15px;">يحتوي على جميع أسئلة القسم مجمعة للتأهيل النهائي</p>
+                        
+                        <div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 0.85rem; color: var(--secondary); font-weight: 700;">
+                            <div><i class="fa-solid fa-layer-group"></i> ${compQuestions} سؤال</div>
+                            <div><i class="fa-solid fa-clock"></i> ${compTime} دقيقة</div>
+                        </div>
+
+                        <a href="${compUrl}" class="btn btn-secondary" style="width: 100%; padding: 10px; font-size: 0.95rem; color: white;">
+                             ابدأ الاختبار الشامل <i class="fa-solid fa-play" style="margin-right: 5px; font-size: 0.8rem;"></i>
+                        </a>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+
+</html>

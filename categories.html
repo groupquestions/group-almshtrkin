@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YHGFNLW3HV"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-YHGFNLW3HV');
+    </script>
+    <title>أقسام الاختبارات | منصة التميز</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .category-card {
+            padding: 30px 20px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .category-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(37, 99, 235, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .category-card.active-card {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(37, 99, 235, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .cat-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .cat-title {
+            font-size: 1.3rem;
+            color: white;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .cat-desc {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            flex-grow: 1;
+            margin-bottom: 25px;
+        }
+
+        .cat-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .cat-questions {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cat-btn {
+            background-color: transparent;
+            color: white;
+            border: 1px solid var(--primary);
+            padding: 6px 15px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-family: var(--font-family);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .cat-btn:hover {
+            background-color: var(--primary);
+        }
+    </style>
+</head>
+
+<body style="min-height: 100vh; display: flex; flex-direction: column;">
+    <div id="particles" class="bg-particles"></div>
+
+    <header class="glass-panel"
+        style="border-radius: 0; border-top: none; border-left: none; border-right: none; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center;">
+        <div class="logo" style="font-size: 1.2rem;">
+            <i class="fa-solid fa-graduation-cap" style="color: var(--secondary);"></i>
+            <span style="color: var(--secondary); margin-right: 5px;">جروب المشتركين</span>
+        </div>
+
+        <ul class="nav-links" style="display: flex; gap: 30px; list-style: none;">
+            <li><a href="index.html" style="color: white; font-weight: 700;">الرئيسية</a></li>
+            <li><a href="categories.html" style="color: var(--secondary); font-weight: 700;">الأقسام</a></li>
+        </ul>
+
+        <button class="mobile-menu-btn" style="display: none;"><i class="fa-solid fa-bars"></i></button>
+    </header>
+
+    <main class="container fade-in" style="flex-grow: 1; padding-top: 40px; padding-bottom: 60px; max-width: 1100px;">
+        <div class="categories-header" style="text-align: center; margin-bottom: 40px;">
+            <h1 style="color: var(--secondary); font-size: 2.2rem; margin-bottom: 10px;">أقسام الاختبارات</h1>
+            <p style="color: var(--text-muted); font-size: 1rem;">اختر القسم المناسب لتبدأ التدريب</p>
+        </div>
+
+        <div class="categories-grid">
+
+            <div class="category-card glass-panel">
+                <i class="fa-solid fa-users-viewfinder cat-icon"></i>
+                <h3 class="cat-title">الجدارات السلوكية</h3>
+                <p class="cat-desc">أسئلة المواقف، والكفاءة السلوكية والشخصية.</p>
+                <div class="cat-footer">
+                    <div class="cat-questions">
+                        <i class="fa-solid fa-layer-group"></i> 170 سؤال
+                    </div>
+                    <a href="quizzes.html?title=الجدارات السلوكية" class="cat-btn">ابدأ</a>
+                </div>
+            </div>
+
+            <div class="category-card glass-panel">
+                <i class="fa-solid fa-puzzle-piece cat-icon"></i>
+                <h3 class="cat-title">اختبارات IQ</h3>
+                <p class="cat-desc">القدرات العقلية، المتتاليات، والأشكال الهندسية.</p>
+                <div class="cat-footer">
+                    <div class="cat-questions">
+                        <i class="fa-solid fa-layer-group"></i> 200 سؤال
+                    </div>
+                    <a href="quizzes.html?title=اختبارات IQ" class="cat-btn">ابدأ</a>
+                </div>
+            </div>
+
+            <div class="category-card glass-panel">
+                <i class="fa-solid fa-globe cat-icon"></i>
+                <h3 class="cat-title">المعلومات العامة</h3>
+                <p class="cat-desc">تاريخ، جغرافيا، ومعلومات عامة عن المشروعات.</p>
+                <div class="cat-footer">
+                    <div class="cat-questions">
+                        <i class="fa-solid fa-layer-group"></i> 253 سؤال
+                    </div>
+                    <a href="quizzes.html?title=المعلومات العامة" class="cat-btn">ابدأ</a>
+                </div>
+            </div>
+
+            <div class="category-card glass-panel">
+                <i class="fa-solid fa-computer cat-icon"></i>
+                <h3 class="cat-title">الحاسب الآلي</h3>
+                <p class="cat-desc">أساسيات الكمبيوتر، الويندوز، والأوفيس.</p>
+                <div class="cat-footer">
+                    <div class="cat-questions">
+                        <i class="fa-solid fa-layer-group"></i> 255 سؤال
+                    </div>
+                    <a href="quizzes.html?title=الحاسب الآلي" class="cat-btn">ابدأ</a>
+                </div>
+            </div>
+
+            <div class="category-card glass-panel">
+                <i class="fa-solid fa-language cat-icon"></i>
+                <h3 class="cat-title">اللغة العربية</h3>
+                <p class="cat-desc">نحو، صرف، وإملاء للمتخصصين وغير المتخصصين.</p>
+                <div class="cat-footer">
+                    <div class="cat-questions">
+                        <i class="fa-solid fa-layer-group"></i> 200 سؤال
+                    </div>
+                    <a href="quizzes.html?title=اللغة العربية" class="cat-btn">ابدأ</a>
+                </div>
+            </div>
+
+            <div class="category-card glass-panel">
+                <i class="fa-solid fa-a cat-icon"></i>
+                <h3 class="cat-title">اللغة الإنجليزية</h3>
+                <p class="cat-desc">قواعد، مفردات، وتراجم للغة الإنجليزية.</p>
+                <div class="cat-footer">
+                    <div class="cat-questions">
+                        <i class="fa-solid fa-layer-group"></i> 200 سؤال
+                    </div>
+                    <a href="quizzes.html?title=اللغة الإنجليزية" class="cat-btn">ابدأ</a>
+                </div>
+            </div>
+
+            <div class="category-card glass-panel">
+                <i class="fa-solid fa-chalkboard-user cat-icon"></i>
+                <h3 class="cat-title">التربوي</h3>
+                <p class="cat-desc">نظريات التعلم والإدارة الصفية لمسابقات المعلمين.</p>
+                <div class="cat-footer">
+                    <div class="cat-questions">
+                        <i class="fa-solid fa-layer-group"></i> 376 سؤال
+                    </div>
+                    <a href="quizzes.html?title=التربوي" class="cat-btn">ابدأ</a>
+                </div>
+            </div>
+
+            <div class="category-card glass-panel">
+                <i class="fa-solid fa-book-open-reader cat-icon"></i>
+                <h3 class="cat-title">التخصص</h3>
+                <p class="cat-desc">أسئلة متخصصة حسب مادة التدريس.</p>
+                <div class="cat-footer">
+                    <div class="cat-questions">
+                        <i class="fa-solid fa-layer-group"></i> 1585 سؤال
+                    </div>
+                    <a href="quizzes.html?title=التخصص" class="cat-btn">ابدأ</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
